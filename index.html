@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es-419">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EL ÚLTIMO VIAJE — Capítulo interactivo</title>
+<meta id="meta-description" name="description" content="Capítulo interactivo de RÉQUIEM: 8 unidades, 24 decisiones, 3 finales. Toca para decidir. NADA ES LO QUE PARECE.">
+<meta name="theme-color" content="#0b0e1a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RÉQUIEM">
+<meta property="og:title" content="EL ÚLTIMO VIAJE — Capítulo interactivo">
+<meta property="og:description" content="24 decisiones. 3 finales. Toca la pantalla y decide el destino de Nicolás. NADA ES LO QUE PARECE.">
+<meta property="og:image" content="poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EL ÚLTIMO VIAJE — Capítulo interactivo">
+<meta name="twitter:description" content="24 decisiones. 3 finales. Toca y decide.">
+<meta name="twitter:image" content="poster.jpg">
+<link rel="icon" href="poster.jpg" type="image/jpeg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">r</span>
+    <div><strong data-i18n="brand_title">EL ÚLTIMO VIAJE</strong><small data-i18n="brand_subtitle">RÉQUIEM · capítulo interactivo</small></div>
+  </div>
+  <!-- Selector internacional discreto y permanente: idioma de la interfaz,
+       audio y subtítulos son controles independientes. Solo existe audio
+       original es-419; los demás doblajes van deshabilitados («próximamente»)
+       hasta estar verificados, nunca como disponibles. -->
+  <div class="lang-controls" role="group" aria-label="Idioma / Language">
+    <label class="lang-field">
+      <span data-i18n="language_label">Idioma</span>
+      <select id="lang-ui" aria-label="Idioma">
+        <option value="es-419" selected>Español latinoamericano</option>
+        <option value="en-US">English (US)</option>
+        <option value="pt-BR">Português (Brasil)</option>
+        <option value="fr-FR">Français</option>
+        <option value="de-DE">Deutsch</option>
+        <option value="it-IT">Italiano</option>
+      </select>
+    </label>
+    <label class="lang-field">
+      <span data-i18n="audio_label">Audio</span>
+      <select id="lang-audio" aria-label="Audio">
+        <option value="es-419" selected>Español latinoamericano (original)</option>
+        <option value="en-US" disabled>English (US) — próximamente</option>
+        <option value="pt-BR" disabled>Português (Brasil) — próximamente</option>
+        <option value="fr-FR" disabled>Français — próximamente</option>
+        <option value="de-DE" disabled>Deutsch — próximamente</option>
+        <option value="it-IT" disabled>Italiano — próximamente</option>
+      </select>
+    </label>
+    <label class="lang-field">
+      <span data-i18n="subtitles_label">Subtítulos</span>
+      <select id="lang-subtitles" aria-label="Subtítulos">
+        <option value="off">Desactivados</option>
+        <option value="es-419" selected>Español latinoamericano</option>
+        <option value="en-US">English (US)</option>
+        <option value="pt-BR">Português (Brasil)</option>
+        <option value="fr-FR">Français</option>
+        <option value="de-DE">Deutsch</option>
+        <option value="it-IT">Italiano</option>
+      </select>
+    </label>
+  </div>
+  <div class="top-actions">
+    <button id="btn-save" type="button" title="Guardar progreso" data-i18n="save" data-i18n-title="save_title">Guardar</button>
+    <button id="btn-restart-top" type="button" title="Reiniciar desde el inicio" data-i18n="restart" data-i18n-title="restart_title">Reiniciar</button>
+  </div>
+</header>
+
+<!-- Navegador interno de red social: aviso EN FLUJO (nunca overlay,
+     no tapa decisiones) con ruta para abrir en Safari/Chrome. Solo se
+     muestra si el UA delata un webview social. -->
+<div id="inapp-banner" class="inapp-banner" hidden role="note">
+  <p data-i18n="inapp_notice">Estás en el navegador interno de una red social: sus botones pueden tapar las decisiones. Para la experiencia completa, ábrelo en tu navegador.</p>
+  <a id="inapp-open" href="#" target="_blank" rel="noopener" data-i18n="inapp_open">Abrir en el navegador</a>
+  <button id="inapp-dismiss" type="button" data-i18n="inapp_dismiss">Entendido</button>
+</div>
+
+<main class="layout">
+  <section class="stage-wrap" aria-label="Reproductor" data-i18n-aria="stage_aria">
+    <div class="stage" id="stage">
+      <video id="video" playsinline preload="metadata" aria-label="Vídeo del capítulo" data-i18n-aria="video_aria"></video>
+
+      <!-- Banda que cubre el subtítulo en español quemado en los MP4
+           cuando se elige otro idioma o subtítulos desactivados (sin
+           re-renderizar). Con es-419 no aparece: manda el quemado y el
+           reproductor no pinta su cue encima. Ver i18n.js
+           (burnedSubtitlePolicy) y styles.css (.burned-subtitle-mask). -->
+      <div id="burned-subtitle-mask" class="burned-subtitle-mask" aria-hidden="true" hidden></div>
+      <div id="subtitle" class="subtitle" aria-live="off" hidden></div>
+
+      <div id="loading" class="loading" hidden>
+        <div class="spinner" aria-hidden="true"></div><p data-i18n="loading_clip">Cargando clip…</p>
+      </div>
+
+      <!-- Pantalla de inicio / continuar -->
+      <div id="start-screen" class="overlay">
+        <p class="kicker" data-i18n="kicker">NADA ES LO QUE PARECE</p>
+        <h1 data-i18n-html="start_title">EL ÚLTIMO<br>VIAJE</h1>
+        <p class="lede" data-i18n-html="lede">Un sobre, una llave y dos órdenes contrarias.<br>
+          Tú decides en quién confiar: 24 decisiones, 3 finales.</p>
+        <p id="save-note" class="save-note" hidden></p>
+        <div class="overlay-actions">
+          <button id="btn-continue" class="btn-primary" type="button" hidden>Continuar</button>
+          <button id="btn-play-start" class="btn-primary" type="button" data-i18n="play_btn">▶ Reproducir</button>
+          <button id="btn-new-game" class="btn-ghost" type="button" hidden data-i18n="new_game_btn">Empezar de nuevo</button>
+        </div>
+        <p class="hint" data-i18n-html="start_hint">Toca, haz clic o pulsa <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> para decidir ·
+          <kbd>Espacio</kbd> pausa · <kbd>C</kbd> subtítulos · <kbd>M</kbd> silencio</p>
+      </div>
+
+      <!-- Decisión integrada en la escena: sin ventana invasiva, el vídeo
+           se congela en el fotograma y las opciones emergen sobre él. -->
+      <div id="decision-panel" class="decision-panel" hidden role="group" aria-labelledby="decision-prompt" aria-describedby="decision-hint">
+        <p class="decision-meta"><span id="decision-id"></span><span id="decision-count"></span></p>
+        <h2 id="decision-prompt" tabindex="-1"></h2>
+        <div id="decision-options" class="decision-options"></div>
+        <p class="hint" id="decision-hint" data-i18n-html="decision_hint">Pulsa <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>, flechas + <kbd>Enter</kbd> o toca una opción</p>
+      </div>
+
+      <!-- Error de clip / autoplay bloqueado -->
+      <div id="error-screen" class="overlay overlay-error" hidden role="alertdialog" aria-labelledby="error-title">
+        <h2 id="error-title">No se pudo reproducir el clip</h2>
+        <p id="error-text"></p>
+        <div class="overlay-actions">
+          <button id="btn-error-retry" class="btn-primary" type="button">Reintentar</button>
+          <button id="btn-error-skip" class="btn-ghost" type="button">Saltar este clip</button>
+        </div>
+      </div>
+
+      <!-- Pantalla de final -->
+      <div id="ending-screen" class="overlay" hidden>
+        <p class="kicker" data-i18n="ending_kicker">FINAL</p>
+        <h1 id="ending-title">—</h1>
+        <p id="ending-summary" class="lede"></p>
+        <p id="ending-stats" class="save-note"></p>
+        <div class="overlay-actions">
+          <button id="btn-replay" class="btn-primary" type="button" data-i18n="replay_btn">↻ Rejugar desde el inicio</button>
+          <button id="btn-explore" class="btn-ghost" type="button" data-i18n="explore_btn">Explorar otra ruta (última decisión)</button>
+          <button id="btn-ending-log" class="btn-ghost" type="button" data-i18n="ending_log_btn">Ver registro de elecciones</button>
+        </div>
+      </div>
+
+      <!-- Confirmación genérica -->
+      <div id="confirm-screen" class="overlay" hidden role="alertdialog" aria-labelledby="confirm-title">
+        <h2 id="confirm-title">¿Seguro?</h2>
+        <p id="confirm-text" class="lede"></p>
+        <div class="overlay-actions">
+          <button id="btn-confirm-yes" class="btn-primary" type="button" data-i18n="confirm_yes">Sí, reiniciar</button>
+          <button id="btn-confirm-no" class="btn-ghost" type="button" data-i18n="cancel_btn">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controles -->
+    <div class="controls" aria-label="Controles de reproducción" data-i18n-aria="controls_aria">
+      <button id="btn-playpause" type="button" aria-label="Reproducir o pausar" data-i18n-aria="playpause_aria">▶</button>
+      <span id="time-label" class="time-label">00:00 / 01:00</span>
+      <input id="seek" type="range" min="0" max="60" step="0.1" value="0"
+             aria-label="Progreso del clip actual" data-i18n-aria="seek_aria">
+      <button id="btn-mute" type="button" aria-label="Silenciar o activar sonido" data-i18n-aria="mute_aria" aria-pressed="false">🔊</button>
+      <input id="volume" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volumen" data-i18n-aria="volume_aria">
+      <button id="btn-cc" type="button" aria-label="Subtítulos sí o no" data-i18n-aria="cc_aria" aria-pressed="true">CC</button>
+      <button id="btn-fullscreen" type="button" aria-label="Pantalla completa" data-i18n-aria="fullscreen_aria">⛶</button>
+    </div>
+    <div class="chapter-progress" aria-label="Progreso del capítulo" data-i18n-aria="chapter_progress_aria">
+      <div class="chapter-bar"><div id="chapter-fill"></div></div>
+      <p id="chapter-label">Unidad 1 de 8 · Interior del automóvil / noche · Decisiones 0/24</p>
+    </div>
+    <p id="toast" class="toast" role="status" aria-live="polite" hidden></p>
+  </section>
+
+  <aside class="side" aria-label="Registro y estado" data-i18n-aria="side_aria">
+    <div class="side-head">
+      <h2 data-i18n="log_title">Registro de elecciones</h2>
+      <div>
+        <button id="btn-repeat-last" type="button" disabled data-i18n="repeat_last_btn">↩ Repetir última decisión</button>
+        <button id="btn-download-log" type="button" data-i18n="download_log_btn">Descargar registro</button>
+      </div>
+    </div>
+    <div id="state-chips" class="state-chips" aria-label="Estado actual" data-i18n-aria="state_aria"></div>
+    <ol id="choice-log" class="choice-log"></ol>
+    <p id="choice-log-empty" class="empty" data-i18n="log_empty">Todavía no has tomado ninguna decisión.</p>
+    <p class="side-note" data-i18n="side_note">El progreso se guarda automáticamente en este navegador
+      (localStorage) y puedes continuar donde ibas.</p>
+  </aside>
+</main>
+
+<script src="engine.js"></script>
+<script src="story-data.js"></script>
+<script src="i18n.js"></script>
+<script src="player-core.js"></script>
+<script src="story-events.js"></script>
+<script src="player-bridge.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

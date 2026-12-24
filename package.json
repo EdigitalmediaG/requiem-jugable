@@ -1,0 +1,11 @@
+{
+  "description": "Reproductor cinematográfico interactivo RÉQUIEM — EL ÚLTIMO VIAJE. Sin dependencias.",
+  "name": "requiem-reproductor-cinematografico",
+  "private": true,
+  "scripts": {
+    "serve": "python3 tools/serve.py",
+    "test": "node --test tests/story.test.js tests/i18n.test.js tests/subtitles-mask.test.js tests/player.test.js tests/safe-areas.test.js",
+    "subtitles": "node tools/generate-subtitles.js"
+  },
+  "version": "2.0.0"
+}
