@@ -1,0 +1,533 @@
+{
+  "chapter_id": "REQUIEM_CH01_EL_ULTIMO_VIAJE",
+  "story_version": "1.0.0",
+  "decision_times_s": [
+    15,
+    30,
+    45
+  ],
+  "pause": "automatic at at_s (frame-accurate via requestVideoFrameCallback, timeupdate fallback)",
+  "input": [
+    "click",
+    "tap",
+    "keys 1/2/3",
+    "arrow keys + Enter",
+    "Tab"
+  ],
+  "resume": "unit resumes at at_s after 8s consequence",
+  "decisions": [
+    {
+      "decision_id": "D01",
+      "unit_id": "V01",
+      "scene_id": "V01_CAR_NIGHT",
+      "at_s": 15,
+      "pause_at_s": 15,
+      "options": [
+        {
+          "option_id": "A",
+          "consequence_src": "media/D01_A.mp4",
+          "consequence_duration_s": 8
+        },
+        {
+          "option_id": "B",
+          "consequence_src": "media/D01_B.mp4",
+          "consequence_duration_s": 8
+        }
+      ]
+    },
+    {
+      "decision_id": "D02",
+      "unit_id": "V01",
+      "scene_id": "V01_CAR_NIGHT",
+      "at_s": 30,
+      "pause_at_s": 30,
+      "options": [
+        {
+          "option_id": "A",
+          "consequence_src": "media/D02_A.mp4",
+          "consequence_duration_s": 8
+        },
+        {
+          "option_id": "B",
+          "consequence_src": "media/D02_B.mp4",
+          "consequence_duration_s": 8
+        },
+        {
+          "option_id": "C",
+          "consequence_src": "media/D02_C.mp4",
+          "consequence_duration_s": 8
+        }
+      ]
+    },
+    {
+      "decision_id": "D03",
+      "unit_id": "V01",
+      "scene_id": "V01_CAR_NIGHT",
+      "at_s": 45,
+      "pause_at_s": 45,
+      "options": [
+        {
+          "option_id": "A",
+          "consequence_src": "media/D03_A.mp4",
+          "consequence_duration_s": 8
+        },
+        {
+          "option_id": "B",
+          "consequence_src": "media/D03_B.mp4",
+          "consequence_duration_s": 8
+        }
+      ]
+    },
+    {
+      "decision_id": "D04",
+      "unit_id": "V02",
+      "scene_id": "V02_CROSSING",
+      "at_s": 15,
+      "pause_at_s": 15,
+      "options": [
+        {
+          "option_id": "A",
+          "consequence_src": "media/D04_A.mp4",
+          "consequence_duration_s": 8
+        },
+        {
+          "option_id": "B",
+          "consequence_src": "media/D04_B.mp4",
+          "consequence_duration_s": 8
+        }
+      ]
+    },
+    {
+      "decision_id": "D05",
+      "unit_id": "V02",
+      "scene_id": "V02_CROSSING",
+      "at_s": 30,
+      "pause_at_s": 30,
+      "options": [
+        {
+          "option_id": "A",
+          "consequence_src": "media/D05_A.mp4",
+          "consequence_duration_s": 8
+        },
+        {
+          "option_id": "B",
+          "consequence_src": "media/D05_B.mp4",
+          "consequence_duration_s": 8
+        },
+        {
+          "option_id": "C",
+          "consequence_src": "media/D05_C.mp4",
+          "consequence_duration_s": 8
+        }
+      ]
+    },
+    {
+      "decision_id": "D06",
+      "unit_id": "V02",
+      "scene_id": "V02_CROSSING",
+      "at_s": 45,
+      "pause_at_s": 45,
+      "options": [
+        {
+          "option_id": "A",
+          "consequence_src": "media/D06_A.mp4",
+          "consequence_duration_s": 8
+        },
+        {
+          "option_id": "B",
+          "consequence_src": "media/D06_B.mp4",
+          "consequence_duration_s": 8
+        }
+      ]
+    },
+    {
+      "decision_id": "D07",
+      "unit_id": "V03",
+      "scene_id": "V03_STATION",
+      "at_s": 15,
+      "pause_at_s": 15,
+      "options": [
+        {
+          "option_id": "A",
+          "consequence_src": "media/D07_A.mp4",
+          "consequence_duration_s": 8
+        },
+        {
+          "option_id": "B",
+          "consequence_src": "media/D07_B.mp4",
+          "consequence_duration_s": 8
+        },
+        {
+          "option_id": "C",
+          "consequence_src": "media/D07_C.mp4",
+          "consequence_duration_s": 8
+        }
+      ]
+    },
+    {
+      "decision_id": "D08",
+      "unit_id": "V03",
+      "scene_id": "V03_STATION",
+      "at_s": 30,
+      "pause_at_s": 30,
+      "options": [
+        {
+          "option_id": "A",
+          "consequence_src": "media/D08_A.mp4",
+          "consequence_duration_s": 8
+        },
+        {
+          "option_id": "B",
+          "consequence_src": "media/D08_B.mp4",
+          "consequence_duration_s": 8
+        }
+      ]
+    },
+    {
+      "decision_id": "D09",
+      "unit_id": "V03",
+      "scene_id": "V03_STATION",
+      "at_s": 45,
+      "pause_at_s": 45,
+      "options": [
+        {
+          "option_id": "A",
+          "consequence_src": "media/D09_A.mp4",
+          "consequence_duration_s": 8
+        },
+        {
+          "option_id": "B",
+          "consequence_src": "media/D09_B.mp4",
+          "consequence_duration_s": 8
+        }
+      ]
+    },
+    {
+      "decision_id": "D10",
+      "unit_id": "V04",
+      "scene_id": "V04_KEY",
+      "at_s": 15,
+      "pause_at_s": 15,
+      "options": [
+        {
+          "option_id": "A",
+          "consequence_src": "media/D10_A.mp4",
+          "consequence_duration_s": 8
+        },
+        {
+          "option_id": "B",
+          "consequence_src": "media/D10_B.mp4",
+          "consequence_duration_s": 8
+        }
+      ]
+    },
+    {
+      "decision_id": "D11",
+      "unit_id": "V04",
+      "scene_id": "V04_KEY",
+      "at_s": 30,
+      "pause_at_s": 30,
+      "options": [
+        {
+          "option_id": "A",
+          "consequence_src": "media/D11_A.mp4",
+          "consequence_duration_s": 8
+        },
+        {
+          "option_id": "B",
+          "consequence_src": "media/D11_B.mp4",
+          "consequence_duration_s": 8
+        }
+      ]
+    },
+    {
+      "decision_id": "D12",
+      "unit_id": "V04",
+      "scene_id": "V04_KEY",
+      "at_s": 45,
+      "pause_at_s": 45,
+      "options": [
+        {
+          "option_id": "A",
+          "consequence_src": "media/D12_A.mp4",
+          "consequence_duration_s": 8
+        },
+        {
+          "option_id": "B",
+          "consequence_src": "media/D12_B.mp4",
+          "consequence_duration_s": 8
+        },
+        {
+          "option_id": "C",
+          "consequence_src": "media/D12_C.mp4",
+          "consequence_duration_s": 8
+        }
+      ]
+    },
+    {
+      "decision_id": "D13",
+      "unit_id": "V05",
+      "scene_id": "V05_BLOCKADE",
+      "at_s": 15,
+      "pause_at_s": 15,
+      "options": [
+        {
+          "option_id": "A",
+          "consequence_src": "media/D13_A.mp4",
+          "consequence_duration_s": 8
+        },
+        {
+          "option_id": "B",
+          "consequence_src": "media/D13_B.mp4",
+          "consequence_duration_s": 8
+        }
+      ]
+    },
+    {
+      "decision_id": "D14",
+      "unit_id": "V05",
+      "scene_id": "V05_BLOCKADE",
+      "at_s": 30,
+      "pause_at_s": 30,
+      "options": [
+        {
+          "option_id": "A",
+          "consequence_src": "media/D14_A.mp4",
+          "consequence_duration_s": 8
+        },
+        {
+          "option_id": "B",
+          "consequence_src": "media/D14_B.mp4",
+          "consequence_duration_s": 8
+        },
+        {
+          "option_id": "C",
+          "consequence_src": "media/D14_C.mp4",
+          "consequence_duration_s": 8
+        }
+      ]
+    },
+    {
+      "decision_id": "D15",
+      "unit_id": "V05",
+      "scene_id": "V05_BLOCKADE",
+      "at_s": 45,
+      "pause_at_s": 45,
+      "options": [
+        {
+          "option_id": "A",
+          "consequence_src": "media/D15_A.mp4",
+          "consequence_duration_s": 8
+        },
+        {
+          "option_id": "B",
+          "consequence_src": "media/D15_B.mp4",
+          "consequence_duration_s": 8
+        }
+      ]
+    },
+    {
+      "decision_id": "D16",
+      "unit_id": "V06",
+      "scene_id": "V06_DESTINATION",
+      "at_s": 15,
+      "pause_at_s": 15,
+      "options": [
+        {
+          "option_id": "A",
+          "consequence_src": "media/D16_A.mp4",
+          "consequence_duration_s": 8
+        },
+        {
+          "option_id": "B",
+          "consequence_src": "media/D16_B.mp4",
+          "consequence_duration_s": 8
+        }
+      ]
+    },
+    {
+      "decision_id": "D17",
+      "unit_id": "V06",
+      "scene_id": "V06_DESTINATION",
+      "at_s": 30,
+      "pause_at_s": 30,
+      "options": [
+        {
+          "option_id": "A",
+          "consequence_src": "media/D17_A.mp4",
+          "consequence_duration_s": 8
+        },
+        {
+          "option_id": "B",
+          "consequence_src": "media/D17_B.mp4",
+          "consequence_duration_s": 8
+        },
+        {
+          "option_id": "C",
+          "consequence_src": "media/D17_C.mp4",
+          "consequence_duration_s": 8
+        }
+      ]
+    },
+    {
+      "decision_id": "D18",
+      "unit_id": "V06",
+      "scene_id": "V06_DESTINATION",
+      "at_s": 45,
+      "pause_at_s": 45,
+      "options": [
+        {
+          "option_id": "A",
+          "consequence_src": "media/D18_A.mp4",
+          "consequence_duration_s": 8
+        },
+        {
+          "option_id": "B",
+          "consequence_src": "media/D18_B.mp4",
+          "consequence_duration_s": 8
+        }
+      ]
+    },
+    {
+      "decision_id": "D19",
+      "unit_id": "V07",
+      "scene_id": "V07_CONFRONTATION",
+      "at_s": 15,
+      "pause_at_s": 15,
+      "options": [
+        {
+          "option_id": "A",
+          "consequence_src": "media/D19_A.mp4",
+          "consequence_duration_s": 8
+        },
+        {
+          "option_id": "B",
+          "consequence_src": "media/D19_B.mp4",
+          "consequence_duration_s": 8
+        }
+      ]
+    },
+    {
+      "decision_id": "D20",
+      "unit_id": "V07",
+      "scene_id": "V07_CONFRONTATION",
+      "at_s": 30,
+      "pause_at_s": 30,
+      "options": [
+        {
+          "option_id": "A",
+          "consequence_src": "media/D20_A.mp4",
+          "consequence_duration_s": 8
+        },
+        {
+          "option_id": "B",
+          "consequence_src": "media/D20_B.mp4",
+          "consequence_duration_s": 8
+        }
+      ]
+    },
+    {
+      "decision_id": "D21",
+      "unit_id": "V07",
+      "scene_id": "V07_CONFRONTATION",
+      "at_s": 45,
+      "pause_at_s": 45,
+      "options": [
+        {
+          "option_id": "A",
+          "consequence_src": "media/D21_A.mp4",
+          "consequence_duration_s": 8
+        },
+        {
+          "option_id": "B",
+          "consequence_src": "media/D21_B.mp4",
+          "consequence_duration_s": 8
+        }
+      ]
+    },
+    {
+      "decision_id": "D22",
+      "unit_id": "V08",
+      "scene_id": "V08_RESOLUTION",
+      "at_s": 15,
+      "pause_at_s": 15,
+      "options": [
+        {
+          "option_id": "A",
+          "consequence_src": "media/D22_A.mp4",
+          "consequence_duration_s": 8
+        },
+        {
+          "option_id": "B",
+          "consequence_src": "media/D22_B.mp4",
+          "consequence_duration_s": 8
+        },
+        {
+          "option_id": "C",
+          "consequence_src": "media/D22_C.mp4",
+          "consequence_duration_s": 8
+        }
+      ]
+    },
+    {
+      "decision_id": "D23",
+      "unit_id": "V08",
+      "scene_id": "V08_RESOLUTION",
+      "at_s": 30,
+      "pause_at_s": 30,
+      "options": [
+        {
+          "option_id": "A",
+          "consequence_src": "media/D23_A.mp4",
+          "consequence_duration_s": 8
+        },
+        {
+          "option_id": "B",
+          "consequence_src": "media/D23_B.mp4",
+          "consequence_duration_s": 8
+        },
+        {
+          "option_id": "C",
+          "consequence_src": "media/D23_C.mp4",
+          "consequence_duration_s": 8
+        }
+      ]
+    },
+    {
+      "decision_id": "D24",
+      "unit_id": "V08",
+      "scene_id": "V08_RESOLUTION",
+      "at_s": 45,
+      "pause_at_s": 45,
+      "options": [
+        {
+          "option_id": "A",
+          "consequence_src": "media/D24_A.mp4",
+          "consequence_duration_s": 8
+        },
+        {
+          "option_id": "B",
+          "consequence_src": "media/D24_B.mp4",
+          "consequence_duration_s": 8
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "ending_id": "ENDING_EL_TRATO",
+      "src": "media/END_A.mp4",
+      "duration_s": 45
+    },
+    {
+      "ending_id": "ENDING_LA_PRUEBA",
+      "src": "media/END_B.mp4",
+      "duration_s": 45
+    },
+    {
+      "ending_id": "ENDING_EL_DESVIO",
+      "src": "media/END_C.mp4",
+      "duration_s": 45
+    }
+  ]
+}

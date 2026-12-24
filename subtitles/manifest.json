@@ -1,0 +1,118 @@
+{
+  "generated_from": [
+    "story.json",
+    "i18n.js"
+  ],
+  "format": "WebVTT",
+  "rule": "available solo si la traducción cubre todos los cues existentes",
+  "languages": {
+    "es-419": {
+      "name": "Español latinoamericano",
+      "subtitle_available": true,
+      "audio_available": true,
+      "files": [
+        "es-419/V01.vtt",
+        "es-419/V02.vtt",
+        "es-419/V03.vtt",
+        "es-419/V04.vtt",
+        "es-419/V05.vtt",
+        "es-419/V06.vtt",
+        "es-419/V07.vtt",
+        "es-419/V08.vtt",
+        "es-419/END_A.vtt",
+        "es-419/END_B.vtt",
+        "es-419/END_C.vtt"
+      ]
+    },
+    "en-US": {
+      "name": "English (US)",
+      "subtitle_available": true,
+      "audio_available": false,
+      "files": [
+        "en-US/V01.vtt",
+        "en-US/V02.vtt",
+        "en-US/V03.vtt",
+        "en-US/V04.vtt",
+        "en-US/V05.vtt",
+        "en-US/V06.vtt",
+        "en-US/V07.vtt",
+        "en-US/V08.vtt",
+        "en-US/END_A.vtt",
+        "en-US/END_B.vtt",
+        "en-US/END_C.vtt"
+      ]
+    },
+    "pt-BR": {
+      "name": "Português (Brasil)",
+      "subtitle_available": true,
+      "audio_available": false,
+      "files": [
+        "pt-BR/V01.vtt",
+        "pt-BR/V02.vtt",
+        "pt-BR/V03.vtt",
+        "pt-BR/V04.vtt",
+        "pt-BR/V05.vtt",
+        "pt-BR/V06.vtt",
+        "pt-BR/V07.vtt",
+        "pt-BR/V08.vtt",
+        "pt-BR/END_A.vtt",
+        "pt-BR/END_B.vtt",
+        "pt-BR/END_C.vtt"
+      ]
+    },
+    "fr-FR": {
+      "name": "Français",
+      "subtitle_available": true,
+      "audio_available": false,
+      "files": [
+        "fr-FR/V01.vtt",
+        "fr-FR/V02.vtt",
+        "fr-FR/V03.vtt",
+        "fr-FR/V04.vtt",
+        "fr-FR/V05.vtt",
+        "fr-FR/V06.vtt",
+        "fr-FR/V07.vtt",
+        "fr-FR/V08.vtt",
+        "fr-FR/END_A.vtt",
+        "fr-FR/END_B.vtt",
+        "fr-FR/END_C.vtt"
+      ]
+    },
+    "de-DE": {
+      "name": "Deutsch",
+      "subtitle_available": true,
+      "audio_available": false,
+      "files": [
+        "de-DE/V01.vtt",
+        "de-DE/V02.vtt",
+        "de-DE/V03.vtt",
+        "de-DE/V04.vtt",
+        "de-DE/V05.vtt",
+        "de-DE/V06.vtt",
+        "de-DE/V07.vtt",
+        "de-DE/V08.vtt",
+        "de-DE/END_A.vtt",
+        "de-DE/END_B.vtt",
+        "de-DE/END_C.vtt"
+      ]
+    },
+    "it-IT": {
+      "name": "Italiano",
+      "subtitle_available": true,
+      "audio_available": false,
+      "files": [
+        "it-IT/V01.vtt",
+        "it-IT/V02.vtt",
+        "it-IT/V03.vtt",
+        "it-IT/V04.vtt",
+        "it-IT/V05.vtt",
+        "it-IT/V06.vtt",
+        "it-IT/V07.vtt",
+        "it-IT/V08.vtt",
+        "it-IT/END_A.vtt",
+        "it-IT/END_B.vtt",
+        "it-IT/END_C.vtt"
+      ]
+    }
+  }
+}
